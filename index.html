@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Now</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="weather-panel" aria-label="Weather dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow"></p>
+            <h1>Weather Now</h1>
+          </div>
+          <p class="source-badge">Open-Meteo</p>
+        </header>
+
+        <form class="search-form" id="searchForm">
+          <label class="visually-hidden" for="cityInput">City</label>
+          <input id="cityInput" name="city" type="search" placeholder="Search city" autocomplete="address-level2" required />
+          <button type="submit">Search</button>
+          <button class="secondary" id="locationButton" type="button">Use Location</button>
+        </form>
+
+        <div class="controls" aria-label="Temperature unit">
+          <button class="unit-button active" data-unit="metric" type="button">C</button>
+          <button class="unit-button" data-unit="imperial" type="button">F</button>
+        </div>
+
+        <section class="status" id="status" role="status" aria-live="polite"></section>
+
+        <section class="current-weather" id="currentWeather" hidden>
+          <div class="current-main">
+            <div class="weather-visual" id="weatherVisual" aria-hidden="true"></div>
+            <div>
+              <p class="location-name" id="locationName"></p>
+              <p class="condition" id="condition"></p>
+            </div>
+          </div>
+          <div class="temperature-block">
+            <p class="temperature" id="temperature"></p>
+            <p class="feels-like" id="feelsLike"></p>
+          </div>
+          <dl class="metrics">
+            <div>
+              <dt>Humidity</dt>
+              <dd id="humidity"></dd>
+            </div>
+            <div>
+              <dt>Wind</dt>
+              <dd id="wind"></dd>
+            </div>
+            <div>
+              <dt>Pressure</dt>
+              <dd id="pressure"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="forecast-section" id="forecastSection" hidden>
+          <div class="section-heading">
+            <h2>5-Day Forecast</h2>
+            <p id="updatedAt"></p>
+          </div>
+          <div class="forecast-grid" id="forecastGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="mapModal" class="map-modal" hidden>
+        <div class="map-modal-content">
+          <div class="map-header">
+            <h3>Select Location on Map</h3>
+            <button type="button" id="closeMapBtn" class="close-btn">&times;</button>
+          </div>
+          <div id="map" class="map-container"></div>
+          <button type="button" id="confirmLocationBtn" class="confirm-btn">Confirm Location</button>
+        </div>
+      </div>
+  
+      <!-- Script src me apni real GOOGLE_MAPS_API_KEY lagayein -->
+      <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+      <script src="script.js" defer></script>
+    </body>
+  </html>
